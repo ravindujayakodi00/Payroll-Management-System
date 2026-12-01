@@ -1,0 +1,47 @@
+# Defaults point at the local Docker Compose services (infra/docker-compose.yml).
+# Every value can be overridden with an environment variable; real secrets never go in this file.
+spring:
+  application:
+    name: payroll-api
+  threads:
+    virtual:
+      enabled: true
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/payroll}
+    # Sprint 0 uses one DB user. Sprint 0/B3 splits it into a migration owner (Flyway) and a
+    # non-owner runtime role so PostgreSQL row-level security applies to the app.
+    username: ${DB_USER:payroll}
+    password: ${DB_PASSWORD:payroll_dev}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate # schema changes only via Flyway migrations
+  flyway:
+    enabled: true
+  batch:
+    job:
+      enabled: false # batch jobs are started explicitly, never on startup
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${OIDC_ISSUER_URI:http://localhost:8180/realms/payroll}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+server:
+  error:
+    include-stacktrace: never
+    include-message: never
+
+logging:
+  level:
+    root: INFO

@@ -1,0 +1,37 @@
+# OS / editors
+.DS_Store
+.idea/
+*.iml
+.vscode/*
+!.vscode/extensions.json
+
+# Secrets — never commit real values
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Backend (Gradle / Java)
+backend/.gradle/
+backend/**/build/
+backend/**/out/
+backend/**/bin/
+*.class
+*.log
+hs_err_pid*
+
+# Frontend (Node / Next.js)
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/coverage/
+frontend/test-results/
+frontend/playwright-report/
+frontend/next-env.d.ts
+*.tsbuildinfo
+npm-debug.log*
+pnpm-debug.log*
+
+# Local data
+infra/data/

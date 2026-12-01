@@ -1,0 +1,24 @@
+# Single place for dependency versions. Renovate keeps these up to date.
+# JUnit, AssertJ, Mockito, Testcontainers etc. are version-managed by the Spring Boot BOM.
+[versions]
+spring-boot = "4.2.0"
+spring-modulith = "2.2.0"
+springdoc = "3.2.1"
+jqwik = "1.10.2"
+archunit = "1.5.1"
+spotless = "8.12.0"
+google-java-format = "2.0.0"
+
+[libraries]
+spring-boot-bom = { module = "org.springframework.boot:spring-boot-dependencies", version.ref = "spring-boot" }
+spring-modulith-bom = { module = "org.springframework.modulith:spring-modulith-bom", version.ref = "spring-modulith" }
+springdoc-webmvc-ui = { module = "org.springdoc:springdoc-openapi-starter-webmvc-ui", version.ref = "springdoc" }
+junit-jupiter = { module = "org.junit.jupiter:junit-jupiter" }
+junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher" }
+assertj-core = { module = "org.assertj:assertj-core" }
+jqwik = { module = "net.jqwik:jqwik", version.ref = "jqwik" }
+archunit-junit5 = { module = "com.tngtech.archunit:archunit-junit5", version.ref = "archunit" }
+
+[plugins]
+spring-boot = { id = "org.springframework.boot", version.ref = "spring-boot" }
+spotless = { id = "com.diffplug.spotless", version.ref = "spotless" }
