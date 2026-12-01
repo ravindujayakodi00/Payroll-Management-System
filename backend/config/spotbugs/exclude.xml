@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  SpotBugs exclusions. Every entry must say WHY it is safe to ignore, and be as narrow as possible
+  (one bug pattern, one class). Prefer fixing the code over adding an exclusion.
+-->
+<FindBugsFilter
+    xmlns="https://github.com/spotbugs/filter/3.0.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="https://github.com/spotbugs/filter/3.0.0 https://raw.githubusercontent.com/spotbugs/spotbugs/master/spotbugs/etc/findbugsfilter.xsd">
+
+  <!--
+    CSRF is disabled on purpose for the API: it is a stateless OAuth2 resource server that only
+    accepts `Authorization: Bearer` tokens. Browsers never attach that header automatically, so a
+    cross-site request cannot carry the user's credentials. The browser never calls the API
+    directly; the Next.js BFF does, and CSRF protection for the browser session lives there
+    (docs/03-security-and-compliance.md §2). Revisit if the API ever accepts cookie auth.
+  -->
+  <Match>
+    <Class name="lk.payroll.platform.SecurityConfig"/>
+    <Bug pattern="SPRING_CSRF_PROTECTION_DISABLED"/>
+  </Match>
+</FindBugsFilter>

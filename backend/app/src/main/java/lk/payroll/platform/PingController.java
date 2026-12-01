@@ -1,5 +1,6 @@
 package lk.payroll.platform;
 
+import org.jspecify.annotations.Nullable;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -11,7 +12,8 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/v1/ping")
 class PingController {
 
-  record PingResponse(String status, String subject) {}
+  /** {@code subject} is the token's "sub" claim, which the JWT spec allows to be absent. */
+  record PingResponse(String status, @Nullable String subject) {}
 
   @GetMapping
   PingResponse ping(@AuthenticationPrincipal Jwt jwt) {

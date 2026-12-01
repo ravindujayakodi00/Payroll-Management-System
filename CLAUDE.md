@@ -18,10 +18,13 @@ before changing structure, and `docs/07-development-todo.md` to see where the pr
 | Task | Command |
 |---|---|
 | Backend: format | `cd backend && ./gradlew spotlessApply` |
-| Backend: all checks + tests | `cd backend && ./gradlew check` |
+| Backend: all checks + tests | `cd backend && ./gradlew check` (Spotless, Error Prone + NullAway, SpotBugs + FindSecBugs, tests, JaCoCo, PIT) |
+| Backend: mutation report | `cd backend && ./gradlew :payroll-engine:pitest` → `payroll-engine/build/reports/pitest/index.html` |
 | Backend: run app | `cd backend && ./gradlew :app:bootRun` (needs `infra` services) |
 | Frontend: install | `cd frontend && pnpm install` |
-| Frontend: lint / types / tests | `cd frontend && pnpm lint && pnpm typecheck && pnpm test` |
+| Frontend: format | `cd frontend && pnpm format` |
+| Frontend: lint / types / tests | `cd frontend && pnpm format:check && pnpm lint && pnpm typecheck && pnpm test` |
+| Frontend: browser tests | `cd frontend && pnpm build && pnpm test:e2e` (first time: `pnpm exec playwright install chromium`) |
 | Frontend: dev server | `cd frontend && pnpm dev` |
 | Local services | `docker compose -f infra/docker-compose.yml up -d` |
 
@@ -37,6 +40,8 @@ before changing structure, and `docs/07-development-todo.md` to see where the pr
 
 ## Conventions
 - Java: records for value objects/DTOs, constructor injection only, google-java-format via Spotless.
+- Null safety: NullAway treats everything in `lk.payroll` as non-null unless marked `@org.jspecify.annotations.Nullable`.
+- SpotBugs exclusions go in `backend/config/spotbugs/exclude.xml`, one pattern + one class each, with the reason. Prefer fixing the code.
 - Module boundaries: modules talk via their public API package or domain events (Spring Modulith verifies this).
 - Tests: write the failing test first for anything that calculates money. Test names describe behaviour.
 - Small PRs (< ~400 changed lines), Conventional Commits (`feat:`, `fix:`, `test:`, `docs:`, `chore:`).

@@ -62,11 +62,12 @@ These habits matter more than any single task:
 
 ### B2. Quality gates (set up before features, not after)
 - [x] Backend: Spotless, JaCoCo (engine coverage gate 95%)
-- [ ] Backend: Checkstyle, Error Prone + NullAway, SpotBugs + FindSecBugs, PIT
+- [x] Backend: Error Prone + NullAway, SpotBugs + FindSecBugs, PIT (engine mutation score ≥ 80%)
+- [ ] Backend: Checkstyle (optional — google-java-format + Error Prone already cover most style rules)
 - [x] Backend: ArchUnit test — `payroll-engine` must not import Spring or JPA
 - [x] Backend: Spring Modulith `verify()` test
 - [x] Frontend: ESLint, Vitest with a sample test
-- [ ] Frontend: Prettier, Playwright
+- [x] Frontend: Prettier, Playwright (desktop + mobile smoke tests in CI)
 - [x] GitHub Actions CI: build + test backend and frontend (path filters), CodeQL, gitleaks
 - [x] Renovate for dependency updates
 - [x] PR template with the checklist from `04-quality-and-testing.md` §5 (Definition of Done)
