@@ -39,8 +39,8 @@ The detailed checklists further down (Phases A–I) break each of these into sma
 | S5 | Install Docker on your computer | 👤 | ⬜ |
 | S6 | Switch to Node 24 LTS | 👤 | ⬜ |
 | S7 | Protect the `main` branch on GitHub; install the Renovate app | 👤 | ⬜ |
-| S8 | Separate database users (migration owner vs restricted app user) | 💻 | ⬜ **next** |
-| S9 | Multi-company foundation: row-level security so one company can never see another's data | 💻 | ⬜ needs Docker |
+| S8 | Separate database users (migration owner vs restricted app user) | 💻 | ✅ |
+| S9 | Multi-company foundation: row-level security so one company can never see another's data | 💻 | ⬜ **next** (needs Docker locally; CI has it) |
 | S10 | Login system (Keycloak + secure server-side sessions) | 💻 | ⬜ needs Docker |
 | S11 | Roles and permissions framework (Payroll Admin, HR Manager, Manager, Employee, Auditor) | 💻 | ⬜ |
 | S12 | Audit log: tamper-evident record of every change | 💻 | ⬜ |
@@ -110,7 +110,7 @@ When S1–S15 are done you can sign in to a working, secure, empty app — nothi
 | AI2 | HR Policy Assistant | Answers leave and policy questions with sources |
 
 ### Where we are
-- **Setup:** S1–S4 done. **Next: S8** (database users). You: S5–S7.
+- **Setup:** S1–S4 and S8 done. **Next: S9** (row-level security). You: S5–S7.
 - **Features:** not started. Begins with **HR1 Company setup** once S8–S14 are done.
 
 ---
