@@ -11,8 +11,12 @@ services:
     image: postgres:17.12-alpine
     environment:
       POSTGRES_DB: payroll
-      POSTGRES_USER: payroll
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-payroll_dev}
+      # Superuser for administration only. The app and Flyway use their own roles
+      # (created by postgres/init/01-app-roles.sh): payroll_app and payroll_owner.
+      POSTGRES_USER: postgres_admin
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres_admin_dev}
+      PAYROLL_OWNER_PASSWORD: ${PAYROLL_OWNER_PASSWORD:-payroll_owner_dev}
+      PAYROLL_APP_PASSWORD: ${PAYROLL_APP_PASSWORD:-payroll_app_dev}
       KEYCLOAK_DB_PASSWORD: ${KEYCLOAK_DB_PASSWORD:-keycloak_dev}
     ports:
       - "127.0.0.1:5432:5432"
@@ -20,7 +24,7 @@ services:
       - postgres-data:/var/lib/postgresql/data
       - ./postgres/init:/docker-entrypoint-initdb.d:ro
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U payroll -d payroll"]
+      test: ["CMD-SHELL", "pg_isready -U postgres_admin -d payroll"]
       interval: 5s
       timeout: 3s
       retries: 20

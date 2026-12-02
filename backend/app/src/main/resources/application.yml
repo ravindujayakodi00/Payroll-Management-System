@@ -8,16 +8,20 @@ spring:
       enabled: true
   datasource:
     url: ${DB_URL:jdbc:postgresql://localhost:5432/payroll}
-    # Sprint 0 uses one DB user. Sprint 0/B3 splits it into a migration owner (Flyway) and a
-    # non-owner runtime role so PostgreSQL row-level security applies to the app.
-    username: ${DB_USER:payroll}
-    password: ${DB_PASSWORD:payroll_dev}
+    # Runtime role: reads/writes rows only, not a table owner, cannot bypass row-level security.
+    username: ${DB_USER:payroll_app}
+    password: ${DB_PASSWORD:payroll_app_dev}
   jpa:
     open-in-view: false
     hibernate:
       ddl-auto: validate # schema changes only via Flyway migrations
   flyway:
     enabled: true
+    # Migrations run as the schema owner, a different role from the app (same database URL).
+    user: ${DB_MIGRATION_USER:payroll_owner}
+    password: ${DB_MIGRATION_PASSWORD:payroll_owner_dev}
+    placeholders:
+      appRole: ${DB_USER:payroll_app}
   batch:
     job:
       enabled: false # batch jobs are started explicitly, never on startup

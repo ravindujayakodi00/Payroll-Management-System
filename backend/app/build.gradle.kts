@@ -33,3 +33,13 @@ dependencies {
     testImplementation("org.testcontainers:testcontainers-postgresql")
     testImplementation(libs.archunit.junit5)
 }
+
+// Integration tests run the same Postgres role-setup script as local Docker Compose.
+val postgresInitDir = rootProject.layout.projectDirectory.dir("../infra/postgres/init")
+tasks.withType<Test>().configureEach {
+    inputs.dir(postgresInitDir).withPropertyName("postgresInitDir")
+    systemProperty("payroll.postgres-init-dir", postgresInitDir.asFile.absolutePath)
+}
+tasks.named<JavaExec>("bootTestRun") {
+    systemProperty("payroll.postgres-init-dir", postgresInitDir.asFile.absolutePath)
+}

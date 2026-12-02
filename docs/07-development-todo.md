@@ -76,7 +76,7 @@ These habits matter more than any single task:
 - [ ] Keycloak realm configured locally (users, MFA option)
 - [ ] Backend: Spring Security resource server validates JWT
 - [ ] Frontend: login via Keycloak; tokens kept server-side in Next.js (BFF), session cookie only in browser
-- [ ] Split DB users: Flyway migration owner + non-owner runtime role (so RLS applies)
+- [x] Split DB users: Flyway migration owner (`payroll_owner`) + restricted runtime role (`payroll_app`), proven by `DatabaseRolesIntegrationTest`
 - [ ] `tenant`, `user`, `membership` tables with Flyway migrations
 - [ ] `TenantContext` set per request; Hibernate `@TenantId`; `SET LOCAL app.tenant_id` per transaction; RLS policies
 - [ ] **Cross-tenant test**: tenant A cannot read tenant B through any repository (must stay green forever)

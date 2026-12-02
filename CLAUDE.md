@@ -26,11 +26,13 @@ before changing structure, and `docs/07-development-todo.md` to see where the pr
 | Frontend: lint / types / tests | `cd frontend && pnpm format:check && pnpm lint && pnpm typecheck && pnpm test` |
 | Frontend: browser tests | `cd frontend && pnpm build && pnpm test:e2e` (first time: `pnpm exec playwright install chromium`) |
 | Frontend: dev server | `cd frontend && pnpm dev` |
-| Local services | `docker compose -f infra/docker-compose.yml up -d` |
+| Local services | `docker compose -f infra/docker-compose.yml up -d` (role/password changes need `down -v` first) |
 
 ## Non-negotiable rules
 1. **Money:** never `double`/`float` (Java) or `number` arithmetic (TS) for money. Use `Money` (BigDecimal, explicit `RoundingMode`). Store as integer minor units.
 2. **Tenancy:** every tenant-owned table has `tenant_id` + an RLS policy. Never bypass `TenantContext`. Every repository needs a cross-tenant test.
+   The app connects as `payroll_app` (no DDL, not owner, no BYPASSRLS); only Flyway uses `payroll_owner`.
+   Never run the app or integration tests as a table owner or superuser — they silently skip RLS.
 3. **Authorization:** every controller/service entry point is protected (`@PreAuthorize` via the central `PermissionEvaluator`). Deny by default.
 4. **Finalized pay runs are immutable.** Corrections = adjustment runs.
 5. **Statutory rules are data** in `rules-lk`, with source citations and golden tests. Never hard-code tax bands or rates in code.
