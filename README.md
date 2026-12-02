@@ -42,5 +42,5 @@ Project rules for humans and AI assistants: [CLAUDE.md](CLAUDE.md).
 | [04 — Quality & testing](docs/04-quality-and-testing.md) | Code standards (Java + TypeScript), test pyramid, engine invariants, test case catalogue, Definition of Done |
 | [05 — Roadmap](docs/05-roadmap.md) | Phases, exit criteria, Sprint 0 backlog |
 | [06 — Regulatory change management](docs/06-regulatory-change-management.md) | How budget/law changes (APIT, EPF, ETF, minimum wage…) are detected, approved, published and applied, including backdated changes |
-| [07 — Development to-do list](docs/07-development-todo.md) | Step-by-step checklist from preparation to launch, with working habits and "do you understand it?" checks |
+| [07 — Development to-do list](docs/07-development-todo.md) | Setup steps vs feature steps overview, plus a step-by-step checklist from preparation to launch with "do you understand it?" checks |
 | [ADRs](docs/adr/README.md) | Architecture decisions and trade-offs |

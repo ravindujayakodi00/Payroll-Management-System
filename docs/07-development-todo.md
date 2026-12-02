@@ -20,6 +20,101 @@ These habits matter more than any single task:
 
 ---
 
+## Overview: setup steps vs feature steps
+The work splits into two kinds:
+- **Setup steps** build the foundation the app runs on (tools, security, login, multi-company isolation). Done once, before features.
+- **Feature steps** build what payroll admins, managers and employees actually use.
+
+The detailed checklists further down (Phases A–I) break each of these into smaller tasks.
+
+### Part 1 — Setup steps (foundation)
+✅ done · 👤 you · 💻 developer / AI assistant
+
+| # | Setup step | Who | Status |
+|---|---|---|---|
+| S1 | Project structure, Git, GitHub repo | 💻 | ✅ |
+| S2 | Backend (Spring Boot) and frontend (Next.js) skeletons | 💻 | ✅ |
+| S3 | CI on every push (build, tests, security scans) | 💻 | ✅ |
+| S4 | Quality tools (Error Prone, NullAway, SpotBugs, PIT, Prettier, Playwright) | 💻 | ✅ |
+| S5 | Install Docker on your computer | 👤 | ⬜ |
+| S6 | Switch to Node 24 LTS | 👤 | ⬜ |
+| S7 | Protect the `main` branch on GitHub; install the Renovate app | 👤 | ⬜ |
+| S8 | Separate database users (migration owner vs restricted app user) | 💻 | ⬜ **next** |
+| S9 | Multi-company foundation: row-level security so one company can never see another's data | 💻 | ⬜ needs Docker |
+| S10 | Login system (Keycloak + secure server-side sessions) | 💻 | ⬜ needs Docker |
+| S11 | Roles and permissions framework (Payroll Admin, HR Manager, Manager, Employee, Auditor) | 💻 | ⬜ |
+| S12 | Audit log: tamper-evident record of every change | 💻 | ⬜ |
+| S13 | App layout: menu, navigation, language switch (English / Sinhala) | 💻 | ⬜ |
+| S14 | Encryption for sensitive data (NIC, bank accounts) | 💻 | ⬜ |
+| S15 | Free online test environment (Vercel + Cloud Run + Neon) | 💻 + 👤 accounts | ⬜ |
+
+When S1–S15 are done you can sign in to a working, secure, empty app — nothing payroll-specific yet.
+
+### Part 2 — Feature steps (in build order)
+
+**HR — Company and employee management (Core HR)**
+| # | Feature | What the user can do |
+|---|---|---|
+| HR1 | Company setup | Register a company; add legal entities (EPF/ETF/TIN numbers), departments, branches, cost centres |
+| HR2 | User invitations | Invite staff and give them roles |
+| HR3 | Employee records | Add, view and edit employees (NIC, contact, job, bank details) |
+| HR4 | Salary and job history | Record salary changes and promotions, including future-dated ones |
+| HR5 | Bulk import | Upload employees from Excel/CSV with an error report |
+| HR6 | Employee documents | Upload contracts and letters |
+
+**PAY — Payroll (the core product)**
+| # | Feature | What the user can do |
+|---|---|---|
+| PAY1 | Pay items | Define earnings, allowances, deductions |
+| PAY2 | Sri Lanka rules | APIT, EPF 8%/12%, ETF 3%, minimum-wage checks (consultant-verified) |
+| PAY3 | Pay calendar | Set up monthly pay periods |
+| PAY4 | Run payroll | Calculate, review, approve (maker-checker), finalize |
+| PAY5 | Pre-run checks | Warnings: missing bank details, below minimum wage, big changes from last month |
+| PAY6 | Payslips | Payslip PDFs in English and Sinhala |
+| PAY7 | Loans and advances | Salary advances and loans with automatic deductions |
+
+**LV — Leave and attendance**
+| # | Feature | What the user can do |
+|---|---|---|
+| LV1 | Holiday calendar | Public, bank, mercantile and poya holidays |
+| LV2 | Leave policies | Annual, casual, sick leave with legal minimums enforced |
+| LV3 | Leave requests | Employee applies → manager approves → balance updates |
+| LV4 | Attendance and overtime | Import attendance, claim and approve OT, which flows into payroll |
+
+**OUT — Government and bank outputs**
+| # | Feature | What the user can do |
+|---|---|---|
+| OUT1 | Bank salary files | Download salary transfer files for the bank |
+| OUT2 | EPF and ETF returns | Generate monthly e-return files |
+| OUT3 | APIT reports | Monthly tax schedule and annual T-10 certificates |
+| OUT4 | Accounting export | Payroll journal for the accounts system |
+| OUT5 | Tax rule changes | Apply budget changes, simulate them, correct backdated changes (`06-regulatory-change-management.md`) |
+
+**ESS — Employee self-service**
+| # | Feature | What the user can do |
+|---|---|---|
+| ESS1 | My payslips | View and download payslips and T-10 |
+| ESS2 | My leave | See balances, apply for leave |
+| ESS3 | My profile | Request profile or bank-detail changes (with security checks) |
+
+**RPT — Reports and dashboards**
+| # | Feature | What the user can do |
+|---|---|---|
+| RPT1 | Standard reports | Payroll register, cost by department, headcount, leave liability |
+| RPT2 | Dashboard | Key numbers at a glance |
+
+**AI — AI assistants**
+| # | Feature | What the user can do |
+|---|---|---|
+| AI1 | Pay-run Copilot | Explains why pay changed and flags anything unusual |
+| AI2 | HR Policy Assistant | Answers leave and policy questions with sources |
+
+### Where we are
+- **Setup:** S1–S4 done. **Next: S8** (database users). You: S5–S7.
+- **Features:** not started. Begins with **HR1 Company setup** once S8–S14 are done.
+
+---
+
 ## Phase A — Preparation (before writing code)
 
 ### A1. Decisions and people
